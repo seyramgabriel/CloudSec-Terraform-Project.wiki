@@ -9,7 +9,11 @@ git clone https://github.com/seyramgabriel/CloudSec-Terraform-Project
 cd source/
 ```
 * Open to the variable.tf file and edit default values (such as resource names, cidr blocks, ACMS certificate) to your choice.
+
 * Modify the domain name to your domain name
+
+* Modify the image name from "wordpress:php8.3-apache" to any wordpress image of your choice in the ecs task definition configuraion in vpc-infra.tf file. Note that the wordpress image "wordpress:php8.3-apache" comes with wordpress, php, and apache.
+
 * Run 
 ```
 terraform validate
