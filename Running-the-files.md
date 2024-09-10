@@ -14,3 +14,16 @@ cd source/
 ```
 terraform validate
 ```
+```
+terraform plan
+```
+````
+terraform apply
+````
+
+* After all resources are created, there will be an output of the load balancer dns, with which you can browse the wordpress application
+
+To destroy the resources, run
+````
+terraform destroy
+````
