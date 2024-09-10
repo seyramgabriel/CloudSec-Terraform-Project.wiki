@@ -7,13 +7,13 @@ The terraform configuration creates:
      
     1. RDS is made to be only privately accessible, but its security group allows traffic from the ECS security group on port 3306.
 
-    2. The ECS security group has ingress for load balancer security group on both http and https, egress on port 3306 (so that it can communicate with RDS), egress on port 2049 (in order to communicate with EFS on NFS) and egress on port 443 (so that it can pull the container image from docker hub).
+    2. The ECS security group has ingress for load balancer security group on both http and https, egress on port 3306 (so that it can communicate with RDS), egress on port 2049 (in order to communicate with EFS on NFS) and egress on port 443 (so that it can pull the container image "wordpress:php8.3-apache" from docker hub). 
 
     3. The EFS security group has ingress on port 2049 for the ECS security group.
 
     4. The load balancer security group has ingress both port 80 and 443 (http and https).
 * One (1) load balancer.
-* One (1) target group, with target type being "ip".
+* One (1) target group, with target type being "ip" and health check path of "/wp-admin/install.php".
 * Two (1) listeners for the load balancer, one for http and the other for https
 * One (1) dns record on route 53 to map registered domain name to load balancer dns
 * One (1) efs file system
