@@ -15,15 +15,17 @@ The terraform configuration creates:
 * One (1) load balancer.
 * One (1) target group, with target type being "ip" and health check path of "/wp-admin/install.php".
 * Two (1) listeners for the load balancer, one for http and the other for https
-* One (1) dns record on route 53 to map registered domain name to load balancer dns
+* One (1) dns record on route 53 to map registered domain name to load balancer dns. The "allow overwrite is set to true, hence it will overwrite a record with same name in route 53.
 * One (1) efs file system
 * One (1) efs access point for the efs file system
 * Two (2) mount targets in each of the two subnets, whiles making use of the efs security group 
 * One (1) volume for the container, using the efs file system
 
+
 _Note that the wordpress container needs a database. The details of the RDS database (database host, database name, database username, and database password) are passed on to the wordpress container as environmental variables in the ECS task definition configuration._
-
-
+* One (1) ecs cluster, within which the ecs task definition will run
+* One (1) ecs task definition that will be run by an ecs service.
+* One (1) ecs service, which specifies the vpc, subnets, security group for ecs, load balancer and target groups to run the container specified in the task definition. The target group is of type "ip", hence the ecs service dynamically registers the private ip of the container on the target group anytime you run the terraform configuration. 
  
 
 
