@@ -6,8 +6,8 @@ Prerequisites:
 
 * An AWS Account
 * AWS Access and Secret keys 
-* ssm parameter for database username and password
-* s3 bucket for terraform backend state files
+* SSM parameter for database username and password
+* S3 bucket for terraform backend state files
 * An AWS IAM task role for AWS ECS
 * Domain name  
 
