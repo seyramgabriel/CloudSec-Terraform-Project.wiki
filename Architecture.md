@@ -1,1 +1,2 @@
-![Cloudsec-terraform-project](https://github.com/user-attachments/assets/0b923247-566e-4234-95e7-575133eec4d2)
+
+![Cloudsec-terraform-project](https://github.com/user-attachments/assets/5e173570-b6c2-4957-8faa-dfe03bf3bc17)
